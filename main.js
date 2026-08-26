@@ -32,12 +32,10 @@ class SmokeParticle {
         this.size = this.baseSize;
         this.heat = heat;
         this.isFire = Math.random() < heat * 0.55;
-
         this.speedY = Math.random() * 2.4 + 2.2 + kick * 1.6;
         this.driftX = (Math.random() - 0.5) * 1.4;
         this.wobbleSeed = Math.random() * Math.PI * 2;
         this.wobbleSpeed = 0.03 + Math.random() * 0.04;
-
         this.grounded = false;
         this.opacity = 0.85;
         this.age = 0;
