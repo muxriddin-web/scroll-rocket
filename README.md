@@ -1,4 +1,4 @@
-# 🚀 Scroll-Driven Rocket Launch Animation
+# 🚀 Scroll-Rocket Launch Animation
 
 An interactive, scroll-driven web animation featuring a space shuttle launch countdown, realistic smoke dynamics, and smooth frame-by-frame scroll progression.
 
