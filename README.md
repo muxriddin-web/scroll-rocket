@@ -2,7 +2,6 @@
 
 An interactive, scroll-driven web animation featuring a space shuttle launch countdown, realistic smoke dynamics, and smooth frame-by-frame scroll progression.
 
-![Rocket 
 
 ---
 
