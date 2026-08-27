@@ -28,8 +28,8 @@ An interactive, scroll-driven web animation featuring a space shuttle launch cou
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/muxriddin-web/scroll-rocket-launch.git
-   cd scroll-rocket-launch
+   git clone https://github.com/muxriddin-web/scroll-rocket
+   cd scroll-rocket
    ```
 
 2. **Open the project:**
