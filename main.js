@@ -1,22 +1,5 @@
 
 
-/* ============================================================
-   SCROLL TIMELINE (Asl mexanizm va scrub: 1.1)
-============================================================ */
-let scrollVelocity = 0;
-
-const mainTimeline = gsap.timeline({
-    scrollTrigger: {
-        trigger: "#scroll-stage",
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 1.1,
-        onUpdate: (self) => {
-            scrollVelocity = Math.abs(self.getVelocity()) / 1000;
-        }
-    }
-});
-
 mainTimeline
     .addLabel("shake")
     .to("#custom-object", {
