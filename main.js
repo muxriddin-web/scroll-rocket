@@ -245,49 +245,4 @@ function animateParticles() {
         const trailCount = Math.min(Math.round(segmentLen / 2.2), 46);
         const spawnCount = Math.max(idleCount, trailCount);
 
-        for (let i = 0; i < spawnCount; i++) {
-            if (particles.length >= MAX_PARTICLES) {
-                let weakestIdx = 0;
-                let weakestOpacity = particles[0] ? particles[0].opacity : 0;
-                for (let j = 1; j < particles.length; j++) {
-                    if (particles[j].opacity < weakestOpacity) {
-                        weakestOpacity = particles[j].opacity;
-                        weakestIdx = j;
-                    }
-                }
-                particles.splice(weakestIdx, 1);
-            }
-            const t = spawnCount > 1 ? i / (spawnCount - 1) : 1;
-            const sx = prevEngineX + segDx * t;
-            const sy = prevEngineY + segDy * t;
-            particles.push(new SmokeParticle(sx, sy, scrollVelocity, heat));
-        }
-    }
 
-    prevEngineX = engineX;
-    prevEngineY = engineY;
-
-    for (let i = particles.length - 1; i >= 0; i--) {
-        particles[i].update(groundLevel);
-        particles[i].draw();
-        if (particles[i].dead) particles.splice(i, 1);
-    }
-
-    requestAnimationFrame(animateParticles);
-}
-
-// Restart tugmasini ulash
-document.addEventListener("DOMContentLoaded", () => {
-    const restartBtn = document.getElementById("restart-btn");
-    if (restartBtn) {
-        restartBtn.addEventListener("click", (e) => {
-            e.preventDefault();
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-        });
-    }
-});
-
-animateParticles();
