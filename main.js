@@ -1,17 +1,4 @@
 
-                grad.addColorStop(0, `rgba(${shade}, ${shade}, ${shade + 8}, ${o * 0.9})`);
-                grad.addColorStop(0.45, `rgba(178, 190, 203, ${o * 0.45})`);
-                grad.addColorStop(1, "rgba(148, 163, 184, 0)");
-            }
-
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(px, py, r, 0, Math.PI * 2);
-            ctx.fill();
-        }
-        ctx.restore();
-    }
-}
 
 /* ============================================================
    SCROLL TIMELINE (Asl mexanizm va scrub: 1.1)
