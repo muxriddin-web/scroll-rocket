@@ -9,53 +9,95 @@
 <body>
     <!-- scroll brauzer -->
     <div id="scroll-stage">
-    <div class="space-bg"></div>
-    <div class="stars"></div>
+        <div class="space-bg"></div>
+        <div class="stars"></div>
+        <div class="stars-fine"></div>
 
-    <!-- Yer sathi (endi raketa ko'tarilganda kamera bilan birga pastda qolib "yiqilib" ketadi) -->
-    <div class="ground" id="ground"></div>
+        <!-- Koinot elementlari: sayyoralar va otiluvchi yulduzlar -->
+        <div class="space-extras">
+            <div class="planet planet-1"></div>
+            <div class="planet planet-2"></div>
+            <div class="shooting-star shooting-star-1"></div>
+            <div class="shooting-star shooting-star-2"></div>
+        </div>
 
-    <!-- Tutun Canvas'i -->
-    <canvas id="smoke-canvas"></canvas>
+        <!-- Yer sahnasi: gorizont va bulutlar -->
+        <div class="horizon"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
 
-    <!-- Raketa -->
-    <div class="rocket-wrapper" id="custom-object">
-        <img src="./raketa.png" alt="Raketa" draggable="false">
+        <!-- Yer sathi (raketa ko'tarilganda kamera bilan birga pastda qolib "yiqilib" ketadi) -->
+        <div class="ground" id="ground"></div>
+
+        <!-- Startovaya stoyka (launch tower) -->
+        <div class="tower tower-left"></div>
+        <div class="arm arm-left"></div>
+        <div class="tower tower-right"></div>
+        <div class="arm arm-right"></div>
+
+        <!-- Startovaya platforma va alanga nuri -->
+        <div class="launch-platform"></div>
+        <div class="blast-glow" id="blast-glow"></div>
+        <div class="vent vent-left"></div>
+        <div class="vent vent-right"></div>
+
+        <!-- Tutun Canvas'i -->
+        <canvas id="smoke-canvas"></canvas>
+
+        <!-- Raketa -->
+        <div class="rocket-wrapper" id="custom-object">
+            <img src="./raketa.png" alt="Raketa" draggable="false">
+        </div>
+
+        <!-- Chuqurlik hissi uchun vinyetka -->
+        <div class="vignette"></div>
+
+        <!-- Realistik tutun g'udur-budurligini hosil qiluvchi va ko'pirtiruvchi SVG filter -->
+        <svg style="display:none;">
+            <filter id="volumetric-smoke" x="-30%" y="-30%" width="160%" height="160%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" result="noise" seed="7" />
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G" />
+                <feGaussianBlur stdDeviation="1.6" />
+            </filter>
+        </svg>
+
+        <div class="content" id="content">
+            <section class="sec-1">
+                <h1>1. BOSIM YIG'ISH</h1>
+                <p>Scroll qiling va dvigatel bosimini oshiring...</p>
+            </section>
+            <section class="sec-2">
+                <h1>2. PARVOZ</h1>
+                <p>Raketa kamera bilan birga koinotga uchmoqda!</p>
+            </section>
+            <section class="sec-3">
+                <h1>3. KOINOT CHUQURLIGI</h1>
+                <p>Yer va tutunlar pastda qolib ketdi.</p>
+            </section>
+        </div>
+
+        <!-- Raketa butunlay ekrandan chiqib ketgandan keyin markazda chiqadigan yozuv -->
+        <div class="launch-complete" id="launch-complete">
+            <h2>🚀 Raketa uchib ketdi!</h2>
+            <p>Missiya muvaffaqiyatli boshlandi.</p>
+            <!-- RESTART TUGMASI -->
+            <button id="restart-btn" class="restart-btn">
+                🔄 Qayta Boshlash
+            </button>
+        </div>
+
+        <!-- HUD panel -->
+        <div class="hud">
+            <div class="hud-row"><span>COUNT</span><span class="val" id="hud-count">T-10</span></div>
+            <div class="hud-row"><span>ALT</span><span class="val" id="hud-altitude">0 km</span></div>
+            <div class="hud-row"><span>VEL</span><span class="val" id="hud-speed">0 km/h</span></div>
+            <div class="hud-status" id="hud-status">STANDBY</div>
+        </div>
+
+        <!-- Ignition yorqin matn effekti -->
+        <div class="ignition-flash" id="ignition-flash">🔥 IGNITION</div>
     </div>
-    <!-- Realistik tutun g'udur-budurligini hosil qiluvchi va ko'pirtiruvchi SVG filter -->
-    <svg style="display:none;">
-        <filter id="volumetric-smoke" x="-30%" y="-30%" width="160%" height="160%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="3" result="noise" seed="7" />
-            <feDisplacementMap in="SourceGraphic" in2="noise" scale="22" xChannelSelector="R" yChannelSelector="G" />
-            <feGaussianBlur stdDeviation="1.6" />
-        </filter>
-    </svg>
-    <div class="content" id="content">
-        <section class="sec-1">
-            <h1>1. BOSIM YIG'ISH</h1>
-            <p>Scroll qiling va dvigatel bosimini oshiring...</p>
-        </section>
-        <section class="sec-2">
-            <h1>2. PARVOZ</h1>
-            <p>Raketa kamera bilan birga koinotga uchmoqda!</p>
-        </section>
-        <section class="sec-3">
-            <h1>3. KOINOT CHUQURLIGI</h1>
-            <p>Yer va tutunlar pastda qolib ketdi.</p>
-        </section>
-    </div>
-
-    <!-- Raketa butunlay ekrandan chiqib ketgandan keyin markazda chiqadigan yozuv -->
-    <div class="launch-complete" id="launch-complete">
-        <h2>🚀 Raketa uchib ketdi!</h2>
-        <p>Missiya muvaffaqiyatli boshlandi.</p>
-
-        <!-- YANGI RESTART TUGMASI -->
-        <button id="restart-btn" class="restart-btn">
-            🔄 Qayta Boshlash
-        </button>
-    </div>
-</div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
