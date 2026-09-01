@@ -18,16 +18,3 @@ function animateParticles() {
         prevEngineY = engineY;
     }
 
-    const { engineOn, heat } = getBurnState();
-    scrollVelocity *= 0.92;
-
-    if (engineOn) {
-        const segDx = engineX - prevEngineX;
-        const segDy = engineY - prevEngineY;
-        const segmentLen = Math.hypot(segDx, segDy);
-
-        const idleCount = 5 + Math.min(Math.round(scrollVelocity * 14), 26);
-        const trailCount = Math.min(Math.round(segmentLen / 2.2), 46);
-        const spawnCount = Math.max(idleCount, trailCount);
-
-
