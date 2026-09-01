@@ -44,7 +44,6 @@ An interactive, scroll-driven web animation featuring a space shuttle launch cou
    Simply open `index.html` in your browser, or use a local development server like **Live Server** in VS Code.
 
 ---
-
 ## 📝 License
 
 Distributed under the MIT License. See `LICENSE` for details.
