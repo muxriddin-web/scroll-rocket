@@ -5,7 +5,7 @@ An interactive, scroll-driven web animation featuring a space shuttle launch cou
 # 📸 Preview
 
 <div align="center">
-  <a href="https://mfs-portfoliouz.netlify.app/portfolio1/projects">
+  <a href="https://scrollrocket.netlify.app">
     <img src="Screenshot_3.png" alt="Checkers Game Demo" width="600"/>
   </a>
   <p><i>Click to watch the demo on my portfolio</i></p>
