@@ -1,29 +1,4 @@
 
-if (reduceMotion) {
-    mainTimeline.scrollTrigger.scrub = true;
-    gsap.globalTimeline.timeScale(1);
-}
-
-const labels = mainTimeline.labels;
-const liftoffFrac = labels.liftoff / labels.flightEnd;
-
-function getBurnState() {
-    const progress = gsap.utils.clamp(0, 1, mainTimeline.time() / labels.flightEnd);
-    const engineOn = progress < 1;
-
-    let heat;
-    if (progress < liftoffFrac * 0.85) {
-        heat = 0.22 + progress * 0.3;
-    } else if (progress < liftoffFrac * 1.15) {
-        heat = 1;
-    } else {
-        const tail = (progress - liftoffFrac * 1.15) / (1 - liftoffFrac * 1.15);
-        heat = Math.max(0, 1 - tail * 1.4);
-    }
-
-    return { progress, engineOn, heat };
-}
-
 /* ============================================================
    RENDER LOOP
 ============================================================ */
