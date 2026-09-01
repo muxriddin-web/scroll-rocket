@@ -317,7 +317,6 @@ function updateHUD(progress) {
         hudCount.style.opacity = 0.4;
     }
 }
-
 ScrollTrigger.create({
     trigger: "#scroll-stage",
     start: "top top",
@@ -355,7 +354,6 @@ function animateParticles() {
         blastGlow.style.opacity = glowStrength * 0.85;
         blastGlow.style.transform = `translateX(-50%) scale(${1 + glowStrength * 0.7})`;
     }
-
     if (engineOn) {
         const segDx = engineX - prevEngineX;
         const segDy = engineY - prevEngineY;
@@ -383,7 +381,6 @@ function animateParticles() {
             particles.push(new SmokeParticle(sx, sy, scrollVelocity, heat));
         }
     }
-
     prevEngineX = engineX;
     prevEngineY = engineY;
 
@@ -395,7 +392,6 @@ function animateParticles() {
 
     requestAnimationFrame(animateParticles);
 }
-
 // Restart tugmasini ulash
 document.addEventListener("DOMContentLoaded", () => {
     const restartBtn = document.getElementById("restart-btn");
